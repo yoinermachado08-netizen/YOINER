@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Biografía personal de Yoiner Stiven Machado Rodríguez - Estudiante técnico en Asistente Administrativo."
+  />
+  <meta name="theme-color" content="#0f3d2e" />
+
+  <title>Yoiner Stiven | Biografía</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================
+       VARIABLES
+    ========================== */
+    :root {
+      --bg: #07110d;
+      --bg-secondary: #0b1a14;
+      --card: rgba(17, 34, 27, 0.75);
+
+      --primary: #00ff88;
+      --primary-dark: #00c96b;
+      --primary-soft: rgba(0, 255, 136, 0.12);
+
+      --text: #f4fff8;
+      --text-soft: #b5c7be;
+
+      --border: rgba(255, 255, 255, 0.08);
+
+      --shadow:
+        0 10px 30px rgba(0, 0, 0, 0.45);
+
+      --radius: 24px;
+
+      --max-width: 1200px;
+
+      scroll-behavior: smooth;
+    }
+
+    /* ==========================
+       RESET
+    ========================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,255,136,0.15), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(0,255,136,0.08), transparent 30%),
+        var(--bg);
+
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ==========================
+       UTILITIES
+    ========================== */
+    .container {
+      width: 90%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+      color: var(--text-soft);
+      max-width: 700px;
+      margin-bottom: 60px;
+      font-size: 1.05rem;
+    }
+
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* ==========================
+       NAVBAR
+    ========================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(7, 17, 13, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .navbar {
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      transition: 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--primary);
+    }
+
+    /* ==========================
+       HERO
+    ========================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(0,255,136,0.12);
+      filter: blur(120px);
+      top: -100px;
+      right: -100px;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-text span {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 25px;
+      border: 1px solid rgba(0,255,136,0.25);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1;
+      margin-bottom: 25px;
+      letter-spacing: -4px;
+    }
+
+    .hero-text p {
+      color: var(--text-soft);
+      max-width: 620px;
+      margin-bottom: 35px;
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .btn {
+      padding: 15px 28px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #07110d;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-card {
+      padding: 35px;
+      border-radius: var(--radius);
+      position: relative;
+    }
+
+    .hero-card::after {
+      content: "FERXXO VIBES";
+      position: absolute;
+      bottom: 20px;
+      right: 25px;
+      color: rgba(255,255,255,0.08);
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .hero-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-card p {
+      color: var(--text-soft);
+      margin-bottom: 25px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .stat-box {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-box h4 {
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .stat-box span {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================
+       CARDS
+    ========================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .card {
+      padding: 35px;
+      border-radius: var(--radius);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,255,136,0.2);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .card p {
+      color: var(--text-soft);
+    }
+
+    /* ==========================
+       SKILLS
+    ========================== */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .skill {
+      padding: 25px;
+      border-radius: 22px;
+    }
+
+    .skill h4 {
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .skill p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================
+       CONTACT
+    ========================== */
+    .contact-box {
+      padding: 50px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .socials {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .social-link {
+      padding: 14px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s ease;
+      color: var(--text-soft);
+    }
+
+    .social-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    /* ==========================
+       FOOTER
+    ========================== */
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================
+       SCROLLBAR
+    ========================== */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0,255,136,0.35);
+      border-radius: 999px;
+    }
+
+    /* ==========================
+       RESPONSIVE
+    ========================== */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 100px;
+      }
+
+      .nav-links {
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .navbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        height: auto;
+        padding: 18px 0;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .contact-box,
+      .card,
+      .hero-card {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================
+       HEADER
+  ========================== -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">YOINER.</a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#intereses">Intereses</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================
+       HERO
+  ========================== -->
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="container hero-grid">
+
+        <div class="hero-text">
+          <span>ESTUDIANTE • CBN • FERXXO STYLE</span>
+
+          <h1>
+            Yoiner<br />
+            Stiven<br />
+            Machado
+          </h1>
+
+          <p>
+            Estudiante técnico en Asistente Administrativo con pasión por el
+            fútbol, la música y el crecimiento profesional. Una personalidad
+            inspirada en la energía moderna y auténtica del estilo Ferxxo:
+            disciplina, presencia y visión.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#contacto" class="btn btn-primary">
+              Contactar
+            </a>
+
+            <a href="#formacion" class="btn btn-outline">
+              Ver perfil
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card glass">
+          <h3>Perfil Profesional</h3>
+
+          <p>
+            Enfocado en desarrollar habilidades administrativas modernas,
+            comunicación efectiva y organización empresarial con visión
+            profesional y creativa.
+          </p>
+
+          <div class="stats">
+            <div class="stat-box">
+              <h4>19</h4>
+              <span>Años</span>
+            </div>
+
+            <div class="stat-box">
+              <h4>CBN</h4>
+              <span>Segundo semestre</span>
+            </div>
+
+            <div class="stat-box">
+              <h4>⚽</h4>
+              <span>Fútbol</span>
+            </div>
+
+            <div class="stat-box">
+              <h4>🎵</h4>
+              <span>Música</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================
+         FORMACIÓN
+    ========================== -->
+    <section class="section" id="formacion">
+      <div class="container">
+
+        <h2 class="section-title">Formación & Educación</h2>
+
+        <p class="section-subtitle">
+          Un camino académico enfocado en el desarrollo administrativo,
+          liderazgo personal y preparación para el entorno profesional actual.
+        </p>
+
+        <div class="grid-2">
+
+          <article class="card glass">
+            <h3>CBN</h3>
+
+            <p>
+              Actualmente cursando el programa Técnico en Asistente
+              Administrativo en segundo semestre, fortaleciendo conocimientos en
+              gestión empresarial, organización documental, atención al cliente
+              y herramientas administrativas.
+            </p>
+          </article>
+
+          <article class="card glass">
+            <h3>Institución Educativa Nicolás Buenaventura</h3>
+
+            <p>
+              Formación académica culminada exitosamente, desarrollando bases
+              educativas sólidas, disciplina y compromiso con el aprendizaje y
+              el crecimiento personal.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+         INTERESES
+    ========================== -->
+    <section class="section" id="intereses">
+      <div class="container">
+
+        <h2 class="section-title">Intereses & Personalidad</h2>
+
+        <p class="section-subtitle">
+          Más allá del estudio, Yoiner combina disciplina, creatividad y estilo
+          personal inspirado en la música urbana contemporánea y el deporte.
+        </p>
+
+        <div class="grid-2">
+
+          <article class="card glass">
+            <h3>⚽ Fútbol</h3>
+
+            <p>
+              El fútbol representa constancia, trabajo en equipo y mentalidad
+              competitiva. Una pasión que impulsa disciplina y energía positiva
+              dentro y fuera del campo.
+            </p>
+          </article>
+
+          <article class="card glass">
+            <h3>🎧 Música</h3>
+
+            <p>
+              Influenciado por la vibra moderna de artistas como Feid, la música
+              se convierte en una fuente de inspiración estética, creatividad y
+              autenticidad personal.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+         HABILIDADES
+    ========================== -->
+    <section class="section" id="habilidades">
+      <div class="container">
+
+        <h2 class="section-title">Habilidades & Competencias</h2>
+
+        <p class="section-subtitle">
+          Capacidades alineadas con el perfil de un futuro Asistente
+          Administrativo moderno y preparado para ambientes profesionales.
+        </p>
+
+        <div class="skills">
+
+          <article class="skill glass">
+            <h4>Organización</h4>
+            <p>
+              Gestión eficiente de tareas, documentos y procesos
+              administrativos.
+            </p>
+          </article>
+
+          <article class="skill glass">
+            <h4>Comunicación</h4>
+            <p>
+              Capacidad para interactuar de manera clara y profesional.
+            </p>
+          </article>
+
+          <article class="skill glass">
+            <h4>Trabajo en Equipo</h4>
+            <p>
+              Adaptabilidad y colaboración en diferentes entornos laborales.
+            </p>
+          </article>
+
+          <article class="skill glass">
+            <h4>Responsabilidad</h4>
+            <p>
+              Compromiso con metas académicas y crecimiento profesional.
+            </p>
+          </article>
+
+          <article class="skill glass">
+            <h4>Creatividad</h4>
+            <p>
+              Pensamiento moderno e innovador aplicado a soluciones prácticas.
+            </p>
+          </article>
+
+          <article class="skill glass">
+            <h4>Aprendizaje Continuo</h4>
+            <p>
+              Motivación constante por adquirir nuevas habilidades y
+              conocimientos.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+         CONTACTO
+    ========================== -->
+    <section class="section" id="contacto">
+      <div class="container">
+
+        <div class="contact-box glass">
+          <h2 class="section-title">Contacto & Redes</h2>
+
+          <p class="section-subtitle" style="margin: 0 auto;">
+            Conecta con Yoiner a través de sus redes sociales y acompaña su
+            crecimiento académico y profesional.
+          </p>
+
+          <div class="socials">
+
+            <!-- Reemplaza los enlaces con tus redes reales -->
+            <a
+              href="https://instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Instagram"
+            >
+              Instagram
+            </a>
+
+            <a
+              href="https://facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Facebook"
+            >
+              Facebook
+            </a>
+
+            <a
+              href="https://tiktok.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="TikTok"
+            >
+              TikTok
+            </a>
+
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="GitHub"
+            >
+              GitHub
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================
+       FOOTER
+  ========================== -->
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 Yoiner Stiven Machado Rodríguez — Diseño inspirado en la estética
+        moderna urbana y profesional.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================
+       JAVASCRIPT
+  ========================== -->
+  <script>
+    /*
+      ==========================================
+      EFECTO DE SOMBRA EN NAVBAR AL HACER SCROLL
+      ==========================================
+    */
+
+    const header = document.querySelector("header");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 20) {
+        header.style.boxShadow = "0 10px 30px rgba(0,0,0,0.35)";
+      } else {
+        header.style.boxShadow = "none";
+      }
+    });
+
+    /*
+      ==========================================
+      ANIMACIÓN SIMPLE DE APARICIÓN
+      ==========================================
+    */
+
+    const animatedElements = document.querySelectorAll(
+      ".card, .skill, .hero-card"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.animate(
+              [
+                {
+                  opacity: 0,
+                  transform: "translateY(40px)"
+                },
+                {
+                  opacity: 1,
+                  transform: "translateY(0)"
+                }
+              ],
+              {
+                duration: 700,
+                easing: "ease-out",
+                fill: "forwards"
+              }
+            );
+
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    animatedElements.forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
